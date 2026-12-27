@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Mail, Phone, MapPin, Download, Sun, Moon, Github, Linkedin, BriefcaseBusiness, ChartNoAxesCombined, Database, BrainCircuit, ArrowUpRight, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Download, Sun, Moon, Github, Linkedin, BriefcaseBusiness, ChartNoAxesCombined, Database, BrainCircuit, ArrowUpRight, Send, BookOpen } from "lucide-react";
 
 type Tab = "About" | "Resume" | "Portfolio" | "Blog" | "Contact";
 const tabs: Tab[] = ["About","Resume","Portfolio","Blog","Contact"];
@@ -48,10 +48,11 @@ export default function Home(){
           <a className="contact-row" href="tel:+994554610167"><span className="contact-icon"><Phone size={15}/></span><span>+994 55 461 01 67</span></a>
           <div className="contact-row"><span className="contact-icon"><MapPin size={15}/></span><span>Baku, Azerbaijan</span></div>
           <a className="contact-row" href="https://github.com/Sevinj-joy" target="_blank" rel="noreferrer"><span className="contact-icon"><Github size={15}/></span><span>GitHub profile</span></a>
+          <a className="contact-row" href="https://medium.com/@seva.rasul15" target="_blank" rel="noreferrer"><span className="contact-icon"><BookOpen size={15}/></span><span>Medium · Seva Rasul</span></a>
           <a className="contact-row" href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><span className="contact-icon"><Linkedin size={15}/></span><span>LinkedIn · add profile URL</span></a>
         </div>
         <a className="cv" href="/cv.pdf" download><Download size={15}/> Download CV</a>
-        <div className="socials"><a href="https://github.com/Sevinj-joy" target="_blank" rel="noreferrer">GitHub ↗</a><a href="mailto:sevinjrrahimova@gmail.com">Email ↗</a></div>
+        <div className="socials"><a href="https://github.com/Sevinj-joy" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://medium.com/@seva.rasul15" target="_blank" rel="noreferrer">Medium · Seva Rasul ↗</a><a href="mailto:sevinjrrahimova@gmail.com">Email ↗</a></div>
       </aside>
       <section className="content">
         <nav className="nav" aria-label="Main navigation">{tabs.map(t=><button key={t} onClick={()=>setTab(t)} className={tab===t?"active":""}>{t}</button>)}</nav>
@@ -96,7 +97,7 @@ export default function Home(){
           </>}
           {tab==="Blog"&&<>
             <div className="eyebrow">NOTES & PERSPECTIVES</div><h1>Blog</h1><p className="lead">Writing on data quality, analytics, responsible AI and the practical lessons behind data projects.</p>
-            <div className="section blog-empty"><strong>Articles coming soon.</strong><br/>This section will feature selected writing and research notes. Until then, you can find me on LinkedIn.</div>
+            <div className="section blog-empty"><strong>Articles coming soon.</strong><br/>Read my articles and notes on <a href="https://medium.com/@seva.rasul15" target="_blank" rel="noreferrer">Medium · Seva Rasul ↗</a>.</div>
           </>}
           {tab==="Contact"&&<>
             <div className="eyebrow">LET'S CONNECT</div><h1>Have a project<br/>in mind?</h1><p className="lead">For opportunities, collaboration or a conversation about data and analytics, feel free to get in touch.</p>
