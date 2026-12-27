@@ -1,0 +1,115 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { Mail, Phone, MapPin, Download, Sun, Moon, Github, Linkedin, BriefcaseBusiness, ChartNoAxesCombined, Database, BrainCircuit, ArrowUpRight, Send } from "lucide-react";
+
+type Tab = "About" | "Resume" | "Portfolio" | "Blog" | "Contact";
+const tabs: Tab[] = ["About","Resume","Portfolio","Blog","Contact"];
+
+const projects = [
+  {title:"Labour Market & Demand Forecasting Analysis",category:"Analytics",impact:"Labour market intelligence",description:"Integrated employment records with web-scraped vacancy data to study labour-market demand and trends. Presented findings through interactive dashboards to support evidence-based planning.",stack:["Python","SQL","Tableau","Web Scraping","Market Research"]},
+  {title:"Automated Text & Sentiment Classification",category:"Machine Learning",impact:"100K+ user comments",description:"Applied Python and natural-language processing to structure and classify a large collection of user comments, identifying behavioural patterns and feedback trends.",stack:["Python","NLP","Pandas","Text Classification"]},
+  {title:"Predictive Modelling & Explainability",category:"Machine Learning",impact:"Interpretable classification",description:"Built classification models and used SHAP-based explainability to examine the factors influencing model predictions.",stack:["Python","Scikit-learn","SHAP","Model Evaluation"]},
+  {title:"Service Performance & BI Reporting",category:"Business Intelligence",impact:"Public-sector service insights",description:"Designed Tableau and Power BI reporting to monitor service performance, surface operational patterns and support management decision-making.",stack:["Tableau","Power BI","KPI Design","Data Quality"]}
+];
+
+const experience = [
+  {date:"Jan 2022 — Present",role:"Leading Data & Business Analyst",org:"State Employment Agency · Digital Solutions Department",points:["Develop dashboards and analytical reports in Tableau and Power BI to support service performance monitoring and strategic decisions.","Conduct labour-market research for initiatives including the Graduate Employment Ranking and Occupational Atlas, using web-scraped vacancy data.","Support the World Bank-supported Self-Employment Project through performance monitoring, operational risk assessment and API data-accuracy checks.","Map and improve business workflows using BPMN; contribute to data quality and access governance across MEIS."]},
+  {date:"Aug 2025 — Apr 2026",role:"Data Annotator · Freelance",org:"RWS",points:["Evaluated and structured large text and multimedia datasets against quality benchmarks.","Supported validation workflows focused on model accuracy and analytical reliability in a remote agile environment."]},
+  {date:"Nov 2016 — Dec 2021",role:"Data Specialist",org:"Avromed Company",points:["Analysed demand and inventory data supporting pharmacy orders across a nationwide network.","Prepared Excel reporting for stock forecasting, shortage prevention, procurement and financial planning.","Monitored critical stock thresholds to support operational continuity."]}
+];
+
+const skillGroups = [
+  {name:"Data & Programming",items:["Oracle SQL","Python","Pandas","NumPy","Advanced Excel","Google Sheets","API Data Integration"]},
+  {name:"Business Intelligence",items:["Tableau","Power BI","Dashboard Design","KPI Tracking","Data Storytelling","Executive Reporting"]},
+  {name:"Analytics & Methods",items:["Market Research","Trend Analysis","Forecasting","Classification","NLP","SHAP Explainability","Risk Assessment"]},
+  {name:"Process & Collaboration",items:["BPMN","Workflow Mapping","Data Governance","Stakeholder Management","Feasibility Analysis"]}
+];
+
+export default function Home(){
+  const [tab,setTab]=useState<Tab>("About");
+  const [filter,setFilter]=useState("All");
+  const [dark,setDark]=useState(true);
+  const [sent,setSent]=useState(false);
+  useEffect(()=>{const saved=localStorage.getItem("theme");const isDark=saved!=="light";setDark(isDark);document.documentElement.classList.toggle("light",!isDark)},[]);
+  const changeTheme=()=>{const next=!dark;setDark(next);localStorage.setItem("theme",next?"dark":"light");document.documentElement.classList.toggle("light",!next)};
+  const shown=useMemo(()=>filter==="All"?projects:projects.filter(p=>p.category===filter),[filter]);
+  const submit=(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();const data=new FormData(e.currentTarget);const subject=encodeURIComponent("Portfolio enquiry from "+String(data.get("name")));const body=encodeURIComponent("Name: "+data.get("name")+"\nEmail: "+data.get("email")+"\n\n"+data.get("message"));window.location.href="mailto:sevinjrrahimova@gmail.com?subject="+subject+"&body="+body;setSent(true)};
+  return <main className="shell">
+    <div className="topline"><span className="eyebrow">DATA · INSIGHT · IMPACT</span><button className="theme" onClick={changeTheme} aria-label="Toggle colour theme">{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div>
+    <div className="layout">
+      <aside className="panel">
+        <div className="avatar" aria-label="Sevinj Rahimova profile placeholder">SR</div>
+        <h2 className="name">Sevinj Rahimova</h2>
+        <div className="role">SENIOR DATA ANALYST</div>
+        <div className="rule"/>
+        <div className="contact">
+          <a className="contact-row" href="mailto:sevinjrrahimova@gmail.com"><span className="contact-icon"><Mail size={15}/></span><span>sevinjrrahimova@gmail.com</span></a>
+          <a className="contact-row" href="tel:+994554610167"><span className="contact-icon"><Phone size={15}/></span><span>+994 55 461 01 67</span></a>
+          <div className="contact-row"><span className="contact-icon"><MapPin size={15}/></span><span>Baku, Azerbaijan</span></div>
+          <a className="contact-row" href="https://github.com/Sevinj-joy" target="_blank" rel="noreferrer"><span className="contact-icon"><Github size={15}/></span><span>GitHub profile</span></a>
+          <a className="contact-row" href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><span className="contact-icon"><Linkedin size={15}/></span><span>LinkedIn · add profile URL</span></a>
+        </div>
+        <a className="cv" href="/cv.pdf" download><Download size={15}/> Download CV</a>
+        <div className="socials"><a href="https://github.com/Sevinj-joy" target="_blank" rel="noreferrer">GitHub ↗</a><a href="mailto:sevinjrrahimova@gmail.com">Email ↗</a></div>
+      </aside>
+      <section className="content">
+        <nav className="nav" aria-label="Main navigation">{tabs.map(t=><button key={t} onClick={()=>setTab(t)} className={tab===t?"active":""}>{t}</button>)}</nav>
+        <div className="page" key={tab}>
+          {tab==="About"&&<>
+            <div className="eyebrow">HELLO, I'M SEVINJ</div>
+            <h1>Turning complex data<br/>into <span style={{color:"var(--accent)"}}>clear decisions.</span></h1>
+            <p className="lead">I am a data and business analyst with experience across business intelligence, labour-market research, digital service optimisation and operational analytics. I work with data, processes and stakeholders to turn complex information into practical insights that support better decisions.</p>
+            <div className="section"><div className="section-title"><h2>What I Do</h2></div>
+              <div className="cards">
+                <article className="info-card"><div className="mini"><ChartNoAxesCombined size={19}/></div><h3>Data Analytics & BI</h3><p>Exploring datasets, defining meaningful KPIs and building clear Tableau and Power BI dashboards for decision-makers.</p></article>
+                <article className="info-card"><div className="mini"><Database size={19}/></div><h3>Business & Market Analysis</h3><p>Connecting operational data, market signals and business needs to identify trends, risks and opportunities.</p></article>
+                <article className="info-card"><div className="mini"><BriefcaseBusiness size={19}/></div><h3>Process Improvement</h3><p>Mapping workflows with BPMN, reviewing service journeys and helping teams improve data quality and delivery.</p></article>
+                <article className="info-card"><div className="mini"><BrainCircuit size={19}/></div><h3>Applied Data Science</h3><p>Developing practical Python projects in text classification, predictive modelling and model explainability.</p></article>
+              </div>
+            </div>
+            <div className="section"><div className="section-title"><h2>At a Glance</h2></div><div className="cards">
+              <div className="info-card"><div className="mini">01 / EXPERIENCE</div><h3>10+ years across data & operations</h3><p>From inventory and operational analytics to business intelligence and digital services.</p></div>
+              <div className="info-card"><div className="mini">02 / TOOLKIT</div><h3>SQL · Python · Tableau · Power BI</h3><p>Combining analytical thinking, visualisation and business context.</p></div>
+            </div></div>
+          </>}
+          {tab==="Resume"&&<>
+            <div className="eyebrow">CAREER PATH</div><h1>Resume</h1><p className="lead">Professional experience, education and the tools I use to solve analytical problems.</p>
+            <div className="section"><div className="section-title"><h2>Experience</h2></div><div className="timeline">{experience.map(x=><article className="timeline-item" key={x.role}><div className="meta">{x.date}</div><h3>{x.role}</h3><p>{x.org}</p><ul className="clean">{x.points.map(p=><li key={p}>{p}</li>)}</ul></article>)}</div></div>
+            <div className="section"><div className="section-title"><h2>Education</h2></div><div className="timeline">
+              <article className="timeline-item"><div className="meta">2014 — 2016</div><h3>MSc · Information Technology Systems Engineering</h3><p>Azerbaijan Technical University</p></article>
+              <article className="timeline-item"><div className="meta">2010 — 2014</div><h3>BSc · Mathematics & Computer Science</h3><p>Azerbaijan University of Teachers</p></article>
+            </div></div>
+            <div className="section"><div className="section-title"><h2>Technical Skills</h2></div>{skillGroups.map(g=><div className="skill-group" key={g.name}><strong>{g.name}</strong><div className="tags">{g.items.map(s=><span className="tag" key={s}>{s}</span>)}</div></div>)}</div>
+            <div className="section"><div className="section-title"><h2>Certifications</h2></div><div className="cards">
+              <div className="cert"><h3>Oracle Database SQL Certified Associate</h3><p>Oracle · 1Z0-071 · Nov 2026</p></div>
+              <div className="cert"><h3>Google Data Analytics Professional Certificate</h3><p>Coursera · Oct 2025</p></div>
+              <div className="cert"><h3>Data Science & Machine Learning Bootcamp</h3><p>Ingress Academy · 2024</p></div>
+              <div className="cert"><h3>Backend Programming (Python)</h3><p>Pragmatech Education Center · 2022</p></div>
+            </div></div>
+            <div className="section"><div className="section-title"><h2>Languages</h2></div><div className="tags"><span className="tag">Azerbaijani · Native</span><span className="tag">English · Upper-Intermediate (B2)</span><span className="tag">Russian · Basic reading & comprehension</span></div></div>
+          </>}
+          {tab==="Portfolio"&&<>
+            <div className="eyebrow">SELECTED WORK</div><h1>Portfolio</h1><p className="lead">A selection of analytics and applied data science projects. Project links can be added as repositories or case studies become public.</p>
+            <div className="filters">{["All","Analytics","Business Intelligence","Machine Learning"].map(f=><button key={f} onClick={()=>setFilter(f)} className={filter===f?"active":""}>{f}</button>)}</div>
+            <div className="cards">{shown.map(p=><article className="project" key={p.title}><div className="impact">{p.impact}</div><h3>{p.title}</h3><p>{p.description}</p><div className="tags">{p.stack.map(s=><span className="tag" key={s}>{s}</span>)}</div></article>)}</div>
+          </>}
+          {tab==="Blog"&&<>
+            <div className="eyebrow">NOTES & PERSPECTIVES</div><h1>Blog</h1><p className="lead">Writing on data quality, analytics, responsible AI and the practical lessons behind data projects.</p>
+            <div className="section blog-empty"><strong>Articles coming soon.</strong><br/>This section will feature selected writing and research notes. Until then, you can find me on LinkedIn.</div>
+          </>}
+          {tab==="Contact"&&<>
+            <div className="eyebrow">LET'S CONNECT</div><h1>Have a project<br/>in mind?</h1><p className="lead">For opportunities, collaboration or a conversation about data and analytics, feel free to get in touch.</p>
+            <div className="cards section">
+              <a className="info-card" href="mailto:sevinjrrahimova@gmail.com"><div className="mini"><Mail size={18}/></div><h3>Email</h3><p>sevinjrrahimova@gmail.com</p></a>
+              <a className="info-card" href="tel:+994554610167"><div className="mini"><Phone size={18}/></div><h3>Phone</h3><p>+994 55 461 01 67</p></a>
+            </div>
+            <form className="form" onSubmit={submit}><div className="form-row"><label>Your name<input name="name" required placeholder="Name"/></label><label>Email address<input name="email" type="email" required placeholder="you@example.com"/></label></div><label>Message<textarea name="message" rows={5} required placeholder="Tell me a little about your enquiry..."/></label><button type="submit"><Send size={14} style={{display:"inline",marginRight:8}}/>{sent?"Open your email app":"Send message"}</button></form>
+            <p className="lead" style={{fontSize:11,marginTop:10}}>The form opens your email app to send the message. A Formspree endpoint can be connected later for direct website submissions.</p>
+          </>}
+        </div>
+        <footer className="footer">© {new Date().getFullYear()} Sevinj Rahimova · Built with care.</footer>
+      </section>
+    </div>
+  </main>;
+}
