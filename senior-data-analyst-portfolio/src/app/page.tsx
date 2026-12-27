@@ -48,11 +48,11 @@ export default function Home(){
           <a className="contact-row" href="tel:+994554610167"><span className="contact-icon"><Phone size={15}/></span><span>+994 55 461 01 67</span></a>
           <div className="contact-row"><span className="contact-icon"><MapPin size={15}/></span><span>Baku, Azerbaijan</span></div>
           <a className="contact-row" href="https://github.com/Sevinj-joy" target="_blank" rel="noreferrer"><span className="contact-icon"><Github size={15}/></span><span>GitHub profile</span></a>
-          <a className="contact-row" href="https://medium.com/@seva.rasul15" target="_blank" rel="noreferrer"><span className="contact-icon"><BookOpen size={15}/></span><span>Medium · Seva Rasul</span></a>
+          <a className="contact-row" href="https://medium.com/@seva.rasul15" target="_blank" rel="noreferrer"><span className="contact-icon"><BookOpen size={15}/></span><span>Medium · Sevinj Rahimova</span></a>
           <a className="contact-row" href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><span className="contact-icon"><Linkedin size={15}/></span><span>LinkedIn · add profile URL</span></a>
         </div>
         <a className="cv" href="/cv.pdf" download><Download size={15}/> Download CV</a>
-        <div className="socials"><a href="https://github.com/Sevinj-joy" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://medium.com/@seva.rasul15" target="_blank" rel="noreferrer">Medium · Seva Rasul ↗</a><a href="mailto:sevinjrrahimova@gmail.com">Email ↗</a></div>
+        <div className="socials"><a href="https://github.com/Sevinj-joy" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://medium.com/@seva.rasul15" target="_blank" rel="noreferrer">Medium · Sevinj Rahimova ↗</a><a href="mailto:sevinjrrahimova@gmail.com">Email ↗</a></div>
       </aside>
       <section className="content">
         <nav className="nav" aria-label="Main navigation">{tabs.map(t=><button key={t} onClick={()=>setTab(t)} className={tab===t?"active":""}>{t}</button>)}</nav>
@@ -60,7 +60,7 @@ export default function Home(){
           {tab==="About"&&<>
             <div className="eyebrow">HELLO, I'M SEVINJ</div>
             <h1>Turning complex data<br/>into <span style={{color:"var(--accent)"}}>clear decisions.</span></h1>
-            <p className="lead">I am a data and business analyst with experience across business intelligence, labour-market research, digital service optimisation and operational analytics. I work with data, processes and stakeholders to turn complex information into practical insights that support better decisions.</p>
+            <p className="lead">I am a Senior Data Analyst with 10+ years of experience across data analytics, business intelligence, labour-market research, operational analytics and digital transformation. My professional background combines hands-on data analysis with business process improvement, research and stakeholder collaboration.\n\nIn my current role at the State Employment Agency, I work with complex datasets, develop analytical dashboards, conduct labour-market research and support data-driven decision-making. I use SQL, Python, Tableau and Power BI to transform raw data into meaningful insights that help teams understand performance, identify trends and make better-informed decisions.\n\nAlongside my professional analytics work, I am expanding my expertise in Data Science and Machine Learning, with a particular interest in predictive modelling, natural-language processing, model explainability and responsible AI. I am especially interested in connecting business understanding with sound analytical methods to solve practical, real-world problems.</p>
             <div className="section"><div className="section-title"><h2>What I Do</h2></div>
               <div className="cards">
                 <article className="info-card"><div className="mini"><ChartNoAxesCombined size={19}/></div><h3>Data Analytics & BI</h3><p>Exploring datasets, defining meaningful KPIs and building clear Tableau and Power BI dashboards for decision-makers.</p></article>
@@ -97,7 +97,7 @@ export default function Home(){
           </>}
           {tab==="Blog"&&<>
             <div className="eyebrow">NOTES & PERSPECTIVES</div><h1>Blog</h1><p className="lead">Writing on data quality, analytics, responsible AI and the practical lessons behind data projects.</p>
-            <div className="section blog-empty"><strong>Articles coming soon.</strong><br/>Read my articles and notes on <a href="https://medium.com/@seva.rasul15" target="_blank" rel="noreferrer">Medium · Seva Rasul ↗</a>.</div>
+            <div className="section blog-empty"><strong>Articles coming soon.</strong><br/>Read my articles and notes on <a href="https://medium.com/@seva.rasul15" target="_blank" rel="noreferrer">Medium · Sevinj Rahimova ↗</a>.</div>
           </>}
           {tab==="Contact"&&<>
             <div className="eyebrow">LET'S CONNECT</div><h1>Have a project<br/>in mind?</h1><p className="lead">For opportunities, collaboration or a conversation about data and analytics, feel free to get in touch.</p>
