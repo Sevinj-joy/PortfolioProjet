@@ -41,7 +41,7 @@ export default function Home(){
       <aside className="panel">
         <div className="avatar" aria-label="Sevinj Rahimova profile placeholder">SR</div>
         <h2 className="name">Sevinj Rahimova</h2>
-        <div className="role">SENIOR DATA ANALYST</div>
+        <div className="role">DATA ANALYST</div>
         <div className="rule"/>
         <div className="contact">
           <a className="contact-row" href="mailto:sevinjrrahimova@gmail.com"><span className="contact-icon"><Mail size={15}/></span><span>sevinjrrahimova@gmail.com</span></a>
