@@ -47,6 +47,7 @@ export default function Home(){
           <a className="contact-row" href="mailto:sevinjrrahimova@gmail.com"><span className="contact-icon"><Mail size={15}/></span><span>sevinjrrahimova@gmail.com</span></a>
           <a className="contact-row" href="tel:+994554610167"><span className="contact-icon"><Phone size={15}/></span><span>+994 55 461 01 67</span></a>
           <div className="contact-row"><span className="contact-icon"><MapPin size={15}/></span><span>Baku, Azerbaijan</span></div>
+          <a className="contact-row" href="https://www.linkedin.com/in/sevinjrahimova/" target="_blank" rel="noreferrer"><span className="contact-icon"><Linkedin size={15}/></span><span>linkedin.com/in/sevinjrahimova</span></a>
           <a className="contact-row" href="https://github.com/Sevinj-joy" target="_blank" rel="noreferrer"><span className="contact-icon"><Github size={15}/></span><span>GitHub profile</span></a>
           <a className="contact-row" href="https://medium.com/@seva.rasul15" target="_blank" rel="noreferrer"><span className="contact-icon"><BookOpen size={15}/></span><span>Medium · Sevinj Rahimova</span></a>
         </div>
@@ -59,7 +60,7 @@ export default function Home(){
           {tab==="About"&&<>
             <div className="eyebrow">HELLO, I'M SEVINJ</div>
             <h1>Turning complex data<br/>into <span style={{color:"var(--accent)"}}>clear decisions.</span></h1>
-            <p className="lead">Results-oriented Data Analyst with nearly 5 years of experience in data-driven decision-making, business intelligence, market analysis, and digital service optimization, backed by 5 additional years in operational and inventory data management. Certified Oracle SQL specialist (1Z0-071) proficient in SQL, Python, Advanced Excel, Tableau, and Power BI. Proven track record of collaborating with digital product teams, analyzing large-scale datasets to evaluate service performance and citizen needs, modeling business processes (BPMN), and delivering executive-level insights to support strategic initiatives.</p>
+            <p className="lead">Results-oriented Data & Business Analyst with nearly five years of experience in data analytics, business intelligence, labour-market research and digital service optimization, complemented by five years in operational and inventory data management. Oracle Database SQL Certified Associate (1Z0-071), with hands-on expertise in Oracle SQL, Python, Advanced Excel, Tableau and Power BI. Experienced in translating complex operational data into actionable insights, building management dashboards, assessing service performance and risks, and mapping business processes with BPMN. Also develops independent machine-learning and NLP projects, with a focus on model evaluation, explainability and responsible use of data.</p>
             <div className="section"><div className="section-title"><h2>What I Do</h2></div>
               <div className="cards">
                 <article className="info-card"><div className="mini"><ChartNoAxesCombined size={19}/></div><h3>Data Analytics & BI</h3><p>Exploring datasets, defining meaningful KPIs and building clear Tableau and Power BI dashboards for decision-makers.</p></article>
@@ -77,7 +78,7 @@ export default function Home(){
             <div className="eyebrow">CAREER PATH</div><h1>Resume</h1><p className="lead">Professional experience, education and the tools I use to solve analytical problems.</p>
             <div className="section"><div className="section-title"><h2>Experience</h2></div><div className="timeline">{experience.map(x=><article className="timeline-item" key={x.role}><div className="meta">{x.date}</div><h3>{x.role}</h3><p>{x.org}</p><ul className="clean">{x.points.map(p=><li key={p}>{p}</li>)}</ul></article>)}</div></div>
             <div className="section"><div className="section-title"><h2>Education</h2></div><div className="timeline">
-              <article className="timeline-item"><div className="meta">2014 — 2016</div><h3>MSc · Information Technology Systems Engineering</h3><p>Azerbaijan Technical University</p></article>
+              <article className="timeline-item"><div className="meta">2014 — 2016</div><h3>MSc · Software Engineering</h3><p>Azerbaijan Technical University</p></article>
               <article className="timeline-item"><div className="meta">2010 — 2014</div><h3>BSc · Mathematics & Computer Science</h3><p>Azerbaijan University of Teachers</p></article>
             </div></div>
             <div className="section"><div className="section-title"><h2>Technical Skills</h2></div>{skillGroups.map(g=><div className="skill-group" key={g.name}><strong>{g.name}</strong><div className="tags">{g.items.map(s=><span className="tag" key={s}>{s}</span>)}</div></div>)}</div>
