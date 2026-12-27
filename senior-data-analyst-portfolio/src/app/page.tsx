@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Mail, Phone, MapPin, Download, Sun, Moon, Github, Linkedin, BriefcaseBusiness, ChartNoAxesCombined, Database, BrainCircuit, ArrowUpRight, Send, BookOpen } from "lucide-react";
+import { Mail, Phone, MapPin, Download, Sun, Moon, Github, Linkedin, BriefcaseBusiness, ChartNoAxesCombined, Database, BrainCircuit, ArrowUpRight, Send, BookOpen, Code } from "lucide-react";
 
 type Tab = "About" | "Resume" | "Portfolio" | "Blog" | "Contact";
 const tabs: Tab[] = ["About","Resume","Portfolio","Blog","Contact"];
@@ -49,10 +49,11 @@ export default function Home(){
           <div className="contact-row"><span className="contact-icon"><MapPin size={15}/></span><span>Baku, Azerbaijan</span></div>
           <a className="contact-row" href="https://www.linkedin.com/in/sevinjrahimova/" target="_blank" rel="noreferrer"><span className="contact-icon"><Linkedin size={15}/></span><span>linkedin.com/in/sevinjrahimova</span></a>
           <a className="contact-row" href="https://github.com/Sevinj-joy" target="_blank" rel="noreferrer"><span className="contact-icon"><Github size={15}/></span><span>GitHub profile</span></a>
+          <a className="contact-row" href="https://www.kaggle.com/sevinjrahimova" target="_blank" rel="noreferrer"><span className="contact-icon"><Code size={15}/></span><span>Kaggle profile</span></a>
           <a className="contact-row" href="https://medium.com/@seva.rasul15" target="_blank" rel="noreferrer"><span className="contact-icon"><BookOpen size={15}/></span><span>Medium · Sevinj Rahimova</span></a>
         </div>
         <a className="cv" href="/cv.pdf" download><Download size={15}/> Download CV</a>
-        <div className="socials" aria-label="Social profiles"><a href="https://github.com/Sevinj-joy" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><Github size={18}/></a><a href="https://www.linkedin.com/in/sevinjrahimova/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin size={18}/></a><a href="mailto:sevinjrrahimova@gmail.com" aria-label="Email" title="Email"><Mail size={18}/></a><a href="https://medium.com/@seva.rasul15" target="_blank" rel="noreferrer" aria-label="Medium" title="Medium"><BookOpen size={18}/></a></div>
+        <div className="socials" aria-label="Social profiles"><a href="https://github.com/Sevinj-joy" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><Github size={18}/></a><a href="https://www.linkedin.com/in/sevinjrahimova/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin size={18}/></a><a href="mailto:sevinjrrahimova@gmail.com" aria-label="Email" title="Email"><Mail size={18}/></a><a href="https://medium.com/@seva.rasul15" target="_blank" rel="noreferrer" aria-label="Medium" title="Medium"><BookOpen size={18}/></a><a href="https://www.kaggle.com/sevinjrahimova" target="_blank" rel="noreferrer" aria-label="Kaggle" title="Kaggle"><Code size={18}/></a></div>
       </aside>
       <section className="content">
         <nav className="nav" aria-label="Main navigation">{tabs.map(t=><button key={t} onClick={()=>setTab(t)} className={tab===t?"active":""}>{t}</button>)}</nav>
